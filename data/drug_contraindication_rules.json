@@ -1,0 +1,349 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "description": "药品互斥规则库 - 覆盖诊断×药品、药品×药品、药品×检验指标三类互斥",
+    "last_updated": "2026-05-18"
+  },
+  "drug_diagnosis_conflicts": [
+    {
+      "drug_code": "N05AH",
+      "drug_name": "利培酮",
+      "diagnosis_code": "G20",
+      "diagnosis_name": "帕金森病",
+      "severity": "high",
+      "description": "多巴胺受体拮抗剂可能加重帕金森病症状"
+    },
+    {
+      "drug_code": "A10BD",
+      "drug_name": "二甲双胍",
+      "diagnosis_code": "E11.2",
+      "diagnosis_name": "糖尿病肾病",
+      "severity": "medium",
+      "description": "肾功能不全时需调整剂量或禁用"
+    },
+    {
+      "drug_code": "C01AA",
+      "drug_name": "地高辛",
+      "diagnosis_code": "I48",
+      "diagnosis_name": "心房颤动",
+      "severity": "high",
+      "description": "需监测血药浓度，避免中毒"
+    },
+    {
+      "drug_code": "N02AA",
+      "drug_name": "吗啡",
+      "diagnosis_code": "J44",
+      "diagnosis_name": "慢性阻塞性肺疾病",
+      "severity": "high",
+      "description": "呼吸抑制风险，COPD患者禁用"
+    },
+    {
+      "drug_code": "M01AE",
+      "drug_name": "布洛芬",
+      "diagnosis_code": "I25",
+      "diagnosis_name": "冠心病",
+      "severity": "medium",
+      "description": "可能增加心血管事件风险"
+    },
+    {
+      "drug_code": "C09AA",
+      "drug_name": "卡托普利",
+      "diagnosis_code": "K76.6",
+      "diagnosis_name": "肝硬化腹水",
+      "severity": "medium",
+      "description": "可能加重电解质紊乱"
+    },
+    {
+      "drug_code": "H02AB",
+      "drug_name": "地塞米松",
+      "diagnosis_code": "E11",
+      "diagnosis_name": "糖尿病",
+      "severity": "high",
+      "description": "糖皮质激素升高血糖，加重糖尿病"
+    },
+    {
+      "drug_code": "J01CF",
+      "drug_name": "万古霉素",
+      "diagnosis_code": "N18",
+      "diagnosis_name": "慢性肾脏病",
+      "severity": "high",
+      "description": "肾毒性明显，需调整剂量"
+    },
+    {
+      "drug_code": "A10BH",
+      "drug_name": "西格列汀",
+      "diagnosis_code": "K76.0",
+      "diagnosis_name": "酒精性脂肪肝",
+      "severity": "medium",
+      "description": "肝功能受损时谨慎使用"
+    },
+    {
+      "drug_code": "C07AB",
+      "drug_name": "美托洛尔",
+      "diagnosis_code": "I50",
+      "diagnosis_name": "心力衰竭",
+      "severity": "high",
+      "description": "负性肌力作用可能加重心衰"
+    },
+    {
+      "drug_code": "N05AX",
+      "drug_name": "喹硫平",
+      "diagnosis_code": "E11.9",
+      "diagnosis_name": "糖尿病不伴并发症",
+      "severity": "medium",
+      "description": "抗精神病药可能加重血糖异常"
+    },
+    {
+      "drug_code": "B01AC",
+      "drug_name": "华法林",
+      "diagnosis_code": "I80",
+      "diagnosis_name": "下肢深静脉血栓",
+      "severity": "high",
+      "description": "抗凝治疗期间需密切监测INR"
+    },
+    {
+      "drug_code": "C09CA",
+      "drug_name": "氯沙坦",
+      "diagnosis_code": "E11.2",
+      "diagnosis_name": "糖尿病肾病",
+      "severity": "medium",
+      "description": "可能升高血钾，需监测"
+    },
+    {
+      "drug_code": "N02AX",
+      "drug_name": "羟考酮",
+      "diagnosis_code": "K25",
+      "diagnosis_name": "胃溃疡",
+      "severity": "high",
+      "description": "NSAIDs加重消化道损伤风险"
+    },
+    {
+      "drug_code": "A10BA",
+      "drug_name": "二甲双胍",
+      "diagnosis_code": "E87.6",
+      "diagnosis_name": "乳酸酸中毒",
+      "severity": "critical",
+      "description": "禁用于任何原因的乳酸酸中毒"
+    },
+    {
+      "drug_code": "C01AA",
+      "drug_name": "地高辛",
+      "diagnosis_code": "I50",
+      "diagnosis_name": "心力衰竭",
+      "severity": "medium",
+      "description": "心衰患者需监测血药浓度"
+    },
+    {
+      "drug_code": "J01CR",
+      "drug_name": "阿莫西林克拉维酸",
+      "diagnosis_code": "K76.6",
+      "diagnosis_name": "肝硬化腹水",
+      "severity": "medium",
+      "description": "肝功能异常时需谨慎"
+    },
+    {
+      "drug_code": "N05AH",
+      "drug_name": "利培酮",
+      "diagnosis_code": "G20",
+      "diagnosis_name": "帕金森病",
+      "severity": "high",
+      "description": "多巴胺受体拮抗剂可能加重帕金森病症状"
+    },
+    {
+      "drug_code": "A10BD",
+      "drug_name": "二甲双胍",
+      "diagnosis_code": "E11.2",
+      "diagnosis_name": "糖尿病肾病",
+      "severity": "medium",
+      "description": "肾功能不全时需调整剂量或禁用"
+    },
+    {
+      "drug_code": "C01AA",
+      "drug_name": "地高辛",
+      "diagnosis_code": "I48",
+      "diagnosis_name": "心房颤动",
+      "severity": "high",
+      "description": "需监测血药浓度，避免中毒"
+    },
+    {
+      "drug_code": "N02AA",
+      "drug_name": "吗啡",
+      "diagnosis_code": "J44",
+      "diagnosis_name": "慢性阻塞性肺疾病",
+      "severity": "high",
+      "description": "呼吸抑制风险，COPD患者禁用"
+    },
+    {
+      "drug_code": "M01AE",
+      "drug_name": "布洛芬",
+      "diagnosis_code": "I25",
+      "diagnosis_name": "冠心病",
+      "severity": "medium",
+      "description": "可能增加心血管事件风险"
+    },
+    {
+      "drug_code": "C09AA",
+      "drug_name": "卡托普利",
+      "diagnosis_code": "K76.6",
+      "diagnosis_name": "肝硬化腹水",
+      "severity": "medium",
+      "description": "可能加重电解质紊乱"
+    },
+    {
+      "drug_code": "H02AB",
+      "drug_name": "地塞米松",
+      "diagnosis_code": "E11",
+      "diagnosis_name": "糖尿病",
+      "severity": "high",
+      "description": "糖皮质激素升高血糖，加重糖尿病"
+    },
+    {
+      "drug_code": "J01CF",
+      "drug_name": "万古霉素",
+      "diagnosis_code": "N18",
+      "diagnosis_name": "慢性肾脏病",
+      "severity": "high",
+      "description": "肾毒性明显，需调整剂量"
+    }
+  ],
+  "drug_drug_conflicts": [
+    {
+      "drug1_code": "C01AA",
+      "drug1_name": "地高辛",
+      "drug2_code": "C03DA",
+      "drug2_name": "螺内酯",
+      "severity": "high",
+      "description": "螺内酯升高地高辛血药浓度，增加中毒风险",
+      "interaction_type": "药代动力学"
+    },
+    {
+      "drug1_code": "N02AX",
+      "drug1_name": "羟考酮",
+      "drug2_code": "N05AX",
+      "drug2_name": "奥氮平",
+      "severity": "high",
+      "description": "两药联用加重呼吸抑制和中枢抑制",
+      "interaction_type": "药效动力学"
+    },
+    {
+      "drug1_code": "M01AE",
+      "drug1_name": "布洛芬",
+      "drug2_code": "B01AC",
+      "drug2_name": "华法林",
+      "severity": "high",
+      "description": "非甾体抗炎药增强华法林抗凝作用",
+      "interaction_type": "药效动力学"
+    },
+    {
+      "drug1_code": "A10BH",
+      "drug1_name": "西格列汀",
+      "drug2_code": "J01EH",
+      "drug2_name": "磺胺甲噁唑",
+      "severity": "medium",
+      "description": "联用可能增加低血糖风险",
+      "interaction_type": "药代动力学"
+    },
+    {
+      "drug1_code": "C09CA",
+      "drug1_name": "氯沙坦",
+      "drug2_code": "C03BB",
+      "drug2_name": "螺内酯",
+      "severity": "medium",
+      "description": "联用增加高钾血症风险",
+      "interaction_type": "药效动力学"
+    },
+    {
+      "drug1_code": "N05AH",
+      "drug1_name": "利培酮",
+      "drug2_code": "N05AX",
+      "drug2_name": "喹硫平",
+      "severity": "medium",
+      "description": "两药联用可能加重镇静和代谢紊乱",
+      "interaction_type": "药效动力学"
+    },
+    {
+      "drug1_code": "J01CR",
+      "drug1_name": "阿莫西林克拉维酸",
+      "drug2_code": "C09AA",
+      "drug2_name": "卡托普利",
+      "severity": "low",
+      "description": "联用可能增加肝毒性风险",
+      "interaction_type": "特发性"
+    },
+    {
+      "drug1_code": "C07AB",
+      "drug1_name": "美托洛尔",
+      "drug2_code": "C01BC",
+      "drug2_name": "胺碘酮",
+      "severity": "high",
+      "description": "联用可能引起严重心动过缓和心律失常",
+      "interaction_type": "药效动力学"
+    }
+  ],
+  "drug_test_conflicts": [
+    {
+      "drug_code": "A10BH",
+      "drug_name": "西格列汀",
+      "test_code": "K70.4",
+      "test_name": "肝功能异常(ALT/AST)",
+      "severity": "medium",
+      "description": "肝功能受损时需谨慎使用"
+    },
+    {
+      "drug_code": "C01AA",
+      "drug_name": "地高辛",
+      "test_code": "R50.8",
+      "test_name": "血钾异常",
+      "severity": "high",
+      "description": "低钾血症增加地高辛中毒风险"
+    },
+    {
+      "drug_code": "C09AA",
+      "drug_name": "卡托普利",
+      "test_code": "N18",
+      "test_name": "血肌酐升高",
+      "severity": "high",
+      "description": "肾功能不全时需禁用或调整剂量"
+    },
+    {
+      "drug_code": "J01CF",
+      "drug_name": "万古霉素",
+      "test_code": "R50.8",
+      "test_name": "血肌酐异常",
+      "severity": "high",
+      "description": "需监测血药浓度和肾功能"
+    },
+    {
+      "drug_code": "H02AB",
+      "drug_name": "地塞米松",
+      "test_code": "E11.9",
+      "test_name": "血糖升高",
+      "severity": "medium",
+      "description": "糖皮质激素会进一步升高血糖"
+    },
+    {
+      "drug_code": "M01AE",
+      "drug_name": "布洛芬",
+      "test_code": "I80",
+      "test_name": "消化道出血风险",
+      "severity": "high",
+      "description": "NSAID加重出血倾向"
+    },
+    {
+      "drug_code": "C07AB",
+      "drug_name": "美托洛尔",
+      "test_code": "R00.1",
+      "test_name": "心动过缓",
+      "severity": "high",
+      "description": "β受体阻滞剂加重心动过缓"
+    },
+    {
+      "drug_code": "N02AA",
+      "drug_name": "吗啡",
+      "test_code": "J96.9",
+      "test_name": "呼吸功能异常",
+      "severity": "high",
+      "description": "阿片类药物加重呼吸抑制"
+    }
+  ]
+}

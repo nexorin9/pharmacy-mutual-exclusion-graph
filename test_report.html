@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>药房互斥检测报告 - 2026-05-18 03:05</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", "Segoe UI", Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 1400px; margin: 0 auto; }
+        h1 { color: #333; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #1976d2; }
+        .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px; }
+        .summary-card { background: white; border-radius: 8px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .summary-card h3 { color: #666; font-size: 14px; margin-bottom: 8px; }
+        .summary-card .value { font-size: 32px; font-weight: bold; color: #1976d2; }
+        .summary-card .value.alert { color: #d32f2f; }
+        h2 { color: #333; margin: 30px 0 15px; padding-bottom: 8px; border-bottom: 1px solid #ddd; }
+        .chart-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .chart-card { background: white; border-radius: 8px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .chart-card h3 { color: #333; margin-bottom: 15px; font-size: 16px; }
+        .chart-wrapper { position: relative; height: 300px; }
+        .drilldown-section { background: white; border-radius: 8px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .drilldown-tabs { display: flex; gap: 10px; margin-bottom: 15px; }
+        .drilldown-tab { padding: 8px 16px; background: #e0e0e0; border: none; border-radius: 4px; cursor: pointer; }
+        .drilldown-tab.active { background: #1976d2; color: white; }
+        .drilldown-content { display: none; }
+        .drilldown-content.active { display: block; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        th { background: #1976d2; color: white; padding: 12px 10px; text-align: left; font-weight: 500; }
+        td { padding: 12px 10px; border-bottom: 1px solid #eee; }
+        tr:hover { background: #f8f9fa; }
+        .severity-badge { display: inline-block; padding: 4px 8px; border-radius: 4px; color: white; font-size: 12px; font-weight: 500; }
+        .remediation-box { background: #fff3cd; border: 1px solid #ffc107; border-radius: 4px; padding: 10px; margin-top: 8px; font-size: 13px; }
+        .remediation-box strong { color: #856404; }
+        .footer { margin-top: 30px; text-align: center; color: #666; font-size: 12px; }
+        @media print { body { background: white; padding: 0; } .summary-card { box-shadow: none; border: 1px solid #ddd; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>药房处方互斥检测报告</h1>
+
+        <div class="summary-grid">
+            <div class="summary-card">
+                <h3>总冲突数</h3>
+                <div class="value alert">30</div>
+            </div>
+            <div class="summary-card">
+                <h3>涉及医嘱数</h3>
+                <div class="value">30</div>
+            </div>
+            <div class="summary-card">
+                <h3>严重冲突</h3>
+                <div class="value alert">1</div>
+            </div>
+            <div class="summary-card">
+                <h3>高危冲突</h3>
+                <div class="value alert">20</div>
+            </div>
+        </div>
+
+        <h2>可视化分析</h2>
+        <div class="chart-container">
+            <div class="chart-card">
+                <h3>冲突类型分布</h3>
+                <div class="chart-wrapper">
+                    <canvas id="typeChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <h3>严重程度分布</h3>
+                <div class="chart-wrapper">
+                    <canvas id="severityChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="drilldown-section">
+            <h2>维度钻取分析</h2>
+            <div class="drilldown-tabs">
+                <button class="drilldown-tab active" onclick="showDrilldown('department')">按科室</button>
+                <button class="drilldown-tab" onclick="showDrilldown('drug')">按药品</button>
+            </div>
+            <div id="department-drilldown" class="drilldown-content active">
+                <h3>科室维度冲突统计</h3>
+                <div class="chart-wrapper" style="height: 250px;">
+                    <canvas id="deptChart"></canvas>
+                </div>
+            </div>
+            <div id="drug-drilldown" class="drilldown-content">
+                <h3>药品维度冲突统计（前10）</h3>
+                <div class="chart-wrapper" style="height: 250px;">
+                    <canvas id="drugChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // 图表数据
+            const chartData = {'type_labels': ['药品-诊断互斥', '药品-药品互斥', '药品-检验互斥'], 'type_values': [18, 6, 6], 'severity_labels': ['高危', '中危', '严重'], 'severity_values': [20, 9, 1], 'dept_labels': ['呼吸科', '心内科', '内分泌科', 'ICU', '消化内科', '神经内科', '老年科', '肾内科'], 'dept_values': [5, 4, 4, 4, 4, 3, 3, 3], 'drug_labels': ['C01AA', 'H02AB', 'N05AH', 'A10BH', 'C07AB', 'N02AA', 'A10BD', 'C09AA', 'N05AX', 'C09CA'], 'drug_values': [8, 5, 4, 2, 2, 1, 1, 1, 1, 1]};
+
+            // 初始化图表
+            const typeCtx = document.getElementById('typeChart').getContext('2d');
+            new Chart(typeCtx, {
+                type: 'bar',
+                data: {
+                    labels: chartData.type_labels,
+                    datasets: [{
+                        label: '冲突数量',
+                        data: chartData.type_values,
+                        backgroundColor: ['#1976d2', '#f57c00', '#388e3c'],
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, ticks: { stepSize: 1 } }
+                    }
+                }
+            });
+
+            const severityCtx = document.getElementById('severityChart').getContext('2d');
+            new Chart(severityCtx, {
+                type: 'pie',
+                data: {
+                    labels: chartData.severity_labels,
+                    datasets: [{
+                        data: chartData.severity_values,
+                        backgroundColor: ['#d32f2f', '#f57c00', '#1976d2', '#388e3c']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+
+            const deptCtx = document.getElementById('deptChart').getContext('2d');
+            new Chart(deptCtx, {
+                type: 'bar',
+                data: {
+                    labels: chartData.dept_labels,
+                    datasets: [{
+                        label: '冲突数量',
+                        data: chartData.dept_values,
+                        backgroundColor: '#1976d2',
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { x: { beginAtZero: true, ticks: { stepSize: 1 } } }
+                }
+            });
+
+            const drugCtx = document.getElementById('drugChart').getContext('2d');
+            new Chart(drugCtx, {
+                type: 'bar',
+                data: {
+                    labels: chartData.drug_labels,
+                    datasets: [{
+                        label: '冲突数量',
+                        data: chartData.drug_values,
+                        backgroundColor: '#f57c00',
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+                }
+            });
+
+            // 钻取切换
+            function showDrilldown(tab) {
+                document.querySelectorAll('.drilldown-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.drilldown-content').forEach(c => c.classList.remove('active'));
+                event.target.classList.add('active');
+                document.getElementById(tab + '-drilldown').classList.add('active');
+            }
+        </script>
+
+        <h2>冲突类型分布（表格）</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>冲突类型</th>
+                    <th>数量</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>药品-诊断互斥</td><td>18</td></tr><tr><td>药品-药品互斥</td><td>6</td></tr><tr><td>药品-检验互斥</td><td>6</td></tr>
+            </tbody>
+        </table>
+
+        <h2>科室分布</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>科室</th>
+                    <th>冲突数量</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>呼吸科</td><td>5</td></tr><tr><td>心内科</td><td>4</td></tr><tr><td>内分泌科</td><td>4</td></tr><tr><td>ICU</td><td>4</td></tr><tr><td>消化内科</td><td>4</td></tr><tr><td>神经内科</td><td>3</td></tr><tr><td>老年科</td><td>3</td></tr><tr><td>肾内科</td><td>3</td></tr>
+            </tbody>
+        </table>
+
+        <h2>冲突明细</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>严重度</th>
+                    <th>冲突类型</th>
+                    <th>患者</th>
+                    <th>药品</th>
+                    <th>冲突对象</th>
+                    <th>科室</th>
+                    <th>时间</th>
+                    <th>描述</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+            <td><span class="severity-badge" style="background:#f57c00">高危</span></td>
+            <td>药品-诊断互斥</td>
+            <td>患者001 (P10000)</td>
+            <td>地塞米松 (H02AB)</td>
+            <td>E11</td>
+            <td>心内科</td>
+            <td>2026-05-11 01:16:57</td>
+            <td>糖皮质激素升高血糖，加重糖尿病</td>
+        </tr><tr>
+            <td><span class="severity-badge" style="background:#f57c00">高危</span></td>
+            <td>药品-药品互斥</td>
+            <td>患者002 (P10001)</td>
+            <td>地高辛 (C01AA)</td>
+            <td>C03DA</td>
+            <td>呼吸科</td>
+            <td>2026-05-11 02:16:57</td>
+            <td>螺内酯升高地高辛血药浓度，增加中毒风险</td>
+        </tr><tr>
+            <td><span class="severity-badge" style="background:#f57c00">高危</span></td>
+            <td>药品-诊断互斥</td>
+            <td>患者003 (P10002)</td>
+            <td>地塞米松 (H02AB)</td>
+            <td>E11</td>
+            <td>内分泌科</td>
+            <td>2026-05-11 03:16:57</td>
+            <td>糖皮质激素升高血糖，加重糖尿病</td>
+        </tr><tr>
+            <td><span class="severity-badge" style="background:#f57c00">高危</span></td>
+            <td>药品-诊断互斥</td>
+            <td>患者004 (P10003)</td>
+            <td>利培酮 (N05AH)</td>
+            <td>G20</td>
+            <td>心内科</td>
+            <td>2026-05-11 04:16:57</td>
+            <td>多巴胺受体拮抗剂可能加重帕金森病症状</td>
+        </tr><tr>
+            <td><span class="severity-badge" style="background:#f57c00">高危</span></td>
+            <td>药品-药品互斥</td>
+            <td>患者005 (P10004)</td>
+            <td>地高辛 (C01AA)</td>
+            <td>C03DA</td>
+            <td>呼吸科</td>
+            <td>2026-05-11 05:16:57</td>
+            <td>螺内酯升高地高辛血药浓度，增加中毒风险</td>
+        </tr><tr>
+            <td><span class="severity-badge" style="background:#f57c00">高危</span></td>
+            <td>药品-检验互斥</td>
+            <td>患者006 (P10005)</td>
+            <td>吗啡 (N02AA)</td>
+            <td>J96.9</td>
+            <td>呼吸科</td>
+            <td>2026-05-11 06:16:57</td>
+            <td>阿片类药物加重呼吸抑制</td>
+        </tr><tr>
+            <td><span class="severity-badge" style="background:#f57c00">高危</span></td>
+            <td>药品-药品互斥</td>
+            <td>患者007 (P10006)</td>
+            <td>地高辛 (C01AA)</td>
+            <td>C03DA</td>
+            <td>ICU</td>
+            <td>2026-05-11 07:16:57</td>
+            <td>螺内酯升高地高辛血药浓度，增加中毒风险</td>
+        </tr><tr>
+            <td><span class="severity-badge" style="background:#f57c00">高危</span></td>
+            <td>药品-诊断互斥</td>
+            <td>患者008 (P10007)</td>
+            <td>利培酮 (N05AH)</td>
+            <td>G20</td>
+            <td>神经内科</td>
+            <td>2026-05-11 08:16:57</td>
+            <td>多巴胺受体拮抗剂可能加重帕金森病症状</td>
+        </tr><tr>
+            <td><span class="severity-badge" style="background:#f57c00">高危</span></td>
+            <td>药品-药品互斥</td>
+            <td>患者010 (P10009)</td>
+            <td>地高辛 (C01AA)</td>
+            <td>C03DA</td>
+            <td>消化内科</td>
+            <td>2026-05-11 10:16:57</td>
+            <td>螺内酯升高地高辛血药浓度，增加中毒风险</td>
+        </tr><tr>
+            <td><span class="severity-badge" style="background:#f57c00">高危</span></td>
+            <td>药品-诊断互斥</td>
+            <td>患者011 (P10010)</td>
+            <td>地塞米松 (H02AB)</td>
+            <td>E11</td>
+            <td>老年科</td>
+            <td>2026-05-11 11:16:57</td>
+            <td>糖皮质激素升高血糖，加重糖尿病</td>
+        </tr><tr>
+            <td><span class="severity-badge" style="background:#f57c00">高危</span></td>
+            <td>药品-诊断互斥</td>
+            <td>患者013 (P10012)</td>
+            <td>利培酮 (N05AH)</td>
+            <td>G20</td>
+            <td>ICU</td>
+            <td>2026-05-11 13:16:57</td>
+            <td>多巴胺受体拮抗剂可能加重帕金森病症状</td>
+        </tr><tr>
+            <td><span class="severity-badge" style="background:#f57c00">高危</span></td>
+            <td>药品-检验互斥</td>
+            <td>患者014 (P10013)</td>
+            <td>地高辛 (C01AA)</td>
+            <td>R50.8</td>
+            <td>内分泌科</td>
+            <td>2026-05-11 14:16:57</td>
+            <td>低钾血症增加地高辛中毒风险</td>
+        </tr><tr>
+            <td><span class="severity-badge" style="background:#f57c00">高危</span></td>
+            <td>药品-诊断互斥</td>
+            <td>患者016 (P10015)</td>
+            <td>利培酮 (N05AH)</td>
+            <td>G20</td>
+            <td>呼吸科</td>
+            <td>2026-05-11 16:16:57</td>
+            <td>多巴胺受体拮抗剂可能加重帕金森病症状</td>
+        </tr><tr>
+            <td><span class="severity-badge" style="background:#f57c00">高危</span></td>
+            <td>药品-诊断互斥</td>
+            <td>患者017 (P10016)</td>
+            <td>地塞米松 (H02AB)</td>
+            <td>E11</td>
+            <td>呼吸科</td>
+            <td>2026-05-11 17:16:57</td>
+            <td>糖皮质激素升高血糖，加重糖尿病</td>
+        </tr><tr>
+            <td><span class="severity-badge" style="background:#f57c00">高危</span></td>
+            <td>药品-检验互斥</td>
+            <td>患者018 (P10017)</td>
+            <td>地高辛 (C01AA)</td>
+            <td>R50.8</td>
+            <td>肾内科</td>
+            <td>2026-05-11 18:16:57</td>
+            <td>低钾血症增加地高辛中毒风险</td>
+        </tr><tr>
+            <td><span class="severity-badge" style="background:#1976d2">中危</span></td>
+            <td>药品-诊断互斥</td>
+            <td>患者051 (P10050)</td>
+            <td>二甲双胍 (A10BD)</td>
+            <td>E11.2</td>
+            <td>内分泌科</td>
+            <td>2026-05-13 03:16:57</td>
+            <td>肾功能不全时需调整剂量或禁用</td>
+        </tr><tr>
+            <td><span class="severity-badge" style="background:#1976d2">中危</span></td>
+            <td>药品-诊断互斥</td>
+            <td>患者053 (P10052)</td>
+            <td>卡托普利 (C09AA)</td>
+            <td>K76.6</td>
+            <td>神经内科</td>
+            <td>2026-05-13 05:16:57</td>
+            <td>可能加重电解质紊乱</td>
+        </tr><tr>
+            <td><span class="severity-badge" style="background:#1976d2">中危</span></td>
+            <td>药品-检验互斥</td>
+            <td>患者054 (P10053)</td>
+            <td>西格列汀 (A10BH)</td>
+            <td>K70.4</td>
+            <td>老年科</td>
+            <td>2026-05-13 06:16:57</td>
+            <td>肝功能受损时需谨慎使用</td>
+        </tr><tr>
+            <td><span class="severity-badge" style="background:#f57c00">高危</span></td>
+            <td>药品-药品互斥</td>
+            <td>患者055 (P10054)</td>
+            <td>地高辛 (C01AA)</td>
+            <td>C03DA</td>
+            <td>肾内科</td>
+            <td>2026-05-13 07:16:57</td>
+            <td>螺内酯升高地高辛血药浓度，增加中毒风险</td>
+        </tr><tr>
+            <td><span class="severity-badge" style="background:#f57c00">高危</span></td>
+            <td>药品-诊断互斥</td>
+            <td>患者056 (P10055)</td>
+            <td>美托洛尔 (C07AB)</td>
+            <td>I50</td>
+            <td>消化内科</td>
+            <td>2026-05-13 08:16:57</td>
+            <td>负性肌力作用可能加重心衰</td>
+        </tr><tr>
+            <td><span class="severity-badge" style="background:#1976d2">中危</span></td>
+            <td>药品-检验互斥</td>
+            <td>患者058 (P10057)</td>
+            <td>地塞米松 (H02AB)</td>
+            <td>E11.9</td>
+            <td>ICU</td>
+            <td>2026-05-13 10:16:57</td>
+            <td>糖皮质激素会进一步升高血糖</td>
+        </tr><tr>
+            <td><span class="severity-badge" style="background:#1976d2">中危</span></td>
+            <td>药品-诊断互斥</td>
+            <td>患者060 (P10059)</td>
+            <td>喹硫平 (N05AX)</td>
+            <td>E11.9</td>
+            <td>内分泌科</td>
+            <td>2026-05-13 12:16:57</td>
+            <td>抗精神病药可能加重血糖异常</td>
+        </tr><tr>
+            <td><span class="severity-badge" style="background:#1976d2">中危</span></td>
+            <td>药品-诊断互斥</td>
+            <td>患者063 (P10062)</td>
+            <td>氯沙坦 (C09CA)</td>
+            <td>E11.2</td>
+            <td>肾内科</td>
+            <td>2026-05-13 15:16:57</td>
+            <td>可能升高血钾，需监测</td>
+        </tr><tr>
+            <td><span class="severity-badge" style="background:#d32f2f">严重</span></td>
+            <td>药品-诊断互斥</td>
+            <td>患者064 (P10063)</td>
+            <td>二甲双胍 (A10BA)</td>
+            <td>E87.6</td>
+            <td>消化内科</td>
+            <td>2026-05-13 16:16:57</td>
+            <td>禁用于任何原因的乳酸酸中毒</td>
+        </tr><tr>
+            <td><span class="severity-badge" style="background:#f57c00">高危</span></td>
+            <td>药品-诊断互斥</td>
+            <td>患者065 (P10064)</td>
+            <td>华法林 (B01AC)</td>
+            <td>I80</td>
+            <td>老年科</td>
+            <td>2026-05-13 17:16:57</td>
+            <td>抗凝治疗期间需密切监测INR</td>
+        </tr><tr>
+            <td><span class="severity-badge" style="background:#f57c00">高危</span></td>
+            <td>药品-诊断互斥</td>
+            <td>患者066 (P10065)</td>
+            <td>羟考酮 (N02AX)</td>
+            <td>K25</td>
+            <td>心内科</td>
+            <td>2026-05-13 18:16:57</td>
+            <td>NSAIDs加重消化道损伤风险</td>
+        </tr><tr>
+            <td><span class="severity-badge" style="background:#1976d2">中危</span></td>
+            <td>药品-诊断互斥</td>
+            <td>患者067 (P10066)</td>
+            <td>地高辛 (C01AA)</td>
+            <td>I50</td>
+            <td>ICU</td>
+            <td>2026-05-13 19:16:57</td>
+            <td>心衰患者需监测血药浓度</td>
+        </tr><tr>
+            <td><span class="severity-badge" style="background:#1976d2">中危</span></td>
+            <td>药品-诊断互斥</td>
+            <td>患者069 (P10068)</td>
+            <td>阿莫西林克拉维酸 (J01CR)</td>
+            <td>K76.6</td>
+            <td>神经内科</td>
+            <td>2026-05-13 21:16:57</td>
+            <td>肝功能异常时需谨慎</td>
+        </tr><tr>
+            <td><span class="severity-badge" style="background:#1976d2">中危</span></td>
+            <td>药品-药品互斥</td>
+            <td>患者071 (P10070)</td>
+            <td>西格列汀 (A10BH)</td>
+            <td>J01EH</td>
+            <td>消化内科</td>
+            <td>2026-05-13 23:16:57</td>
+            <td>联用可能增加低血糖风险</td>
+        </tr><tr>
+            <td><span class="severity-badge" style="background:#f57c00">高危</span></td>
+            <td>药品-检验互斥</td>
+            <td>患者073 (P10072)</td>
+            <td>美托洛尔 (C07AB)</td>
+            <td>R00.1</td>
+            <td>心内科</td>
+            <td>2026-05-14 01:16:57</td>
+            <td>β受体阻滞剂加重心动过缓</td>
+        </tr>
+            </tbody>
+        </table>
+
+        <h2>整改建议</h2>
+        <div class="remediation-box">
+            <strong>[ORD20240100] 患者001 - 高危 - 药品-诊断互斥</strong>
+            <ul style="margin: 8px 0 0 20px; color: #856404;">
+                <li>检查患者诊断 E11 与药品 地塞米松 的合理性</li><li>如确需使用，请联系临床药师评估替代方案</li>
+            </ul>
+        </div><div class="remediation-box">
+            <strong>[ORD20240101] 患者002 - 高危 - 药品-药品互斥</strong>
+            <ul style="margin: 8px 0 0 20px; color: #856404;">
+                <li>核对药品联用方案：地高辛 与 C03DA</li><li>检查给药时间间隔，或申请药师会诊</li>
+            </ul>
+        </div><div class="remediation-box">
+            <strong>[ORD20240102] 患者003 - 高危 - 药品-诊断互斥</strong>
+            <ul style="margin: 8px 0 0 20px; color: #856404;">
+                <li>检查患者诊断 E11 与药品 地塞米松 的合理性</li><li>如确需使用，请联系临床药师评估替代方案</li>
+            </ul>
+        </div><div class="remediation-box">
+            <strong>[ORD20240103] 患者004 - 高危 - 药品-诊断互斥</strong>
+            <ul style="margin: 8px 0 0 20px; color: #856404;">
+                <li>检查患者诊断 G20 与药品 利培酮 的合理性</li><li>如确需使用，请联系临床药师评估替代方案</li>
+            </ul>
+        </div><div class="remediation-box">
+            <strong>[ORD20240104] 患者005 - 高危 - 药品-药品互斥</strong>
+            <ul style="margin: 8px 0 0 20px; color: #856404;">
+                <li>核对药品联用方案：地高辛 与 C03DA</li><li>检查给药时间间隔，或申请药师会诊</li>
+            </ul>
+        </div><div class="remediation-box">
+            <strong>[ORD20240105] 患者006 - 高危 - 药品-检验互斥</strong>
+            <ul style="margin: 8px 0 0 20px; color: #856404;">
+                <li>确认检验结果：J96.9</li><li>必要时复查检验后再开医嘱</li>
+            </ul>
+        </div><div class="remediation-box">
+            <strong>[ORD20240106] 患者007 - 高危 - 药品-药品互斥</strong>
+            <ul style="margin: 8px 0 0 20px; color: #856404;">
+                <li>核对药品联用方案：地高辛 与 C03DA</li><li>检查给药时间间隔，或申请药师会诊</li>
+            </ul>
+        </div><div class="remediation-box">
+            <strong>[ORD20240107] 患者008 - 高危 - 药品-诊断互斥</strong>
+            <ul style="margin: 8px 0 0 20px; color: #856404;">
+                <li>检查患者诊断 G20 与药品 利培酮 的合理性</li><li>如确需使用，请联系临床药师评估替代方案</li>
+            </ul>
+        </div><div class="remediation-box">
+            <strong>[ORD20240109] 患者010 - 高危 - 药品-药品互斥</strong>
+            <ul style="margin: 8px 0 0 20px; color: #856404;">
+                <li>核对药品联用方案：地高辛 与 C03DA</li><li>检查给药时间间隔，或申请药师会诊</li>
+            </ul>
+        </div><div class="remediation-box">
+            <strong>[ORD20240110] 患者011 - 高危 - 药品-诊断互斥</strong>
+            <ul style="margin: 8px 0 0 20px; color: #856404;">
+                <li>检查患者诊断 E11 与药品 地塞米松 的合理性</li><li>如确需使用，请联系临床药师评估替代方案</li>
+            </ul>
+        </div><div class="remediation-box">
+            <strong>[ORD20240112] 患者013 - 高危 - 药品-诊断互斥</strong>
+            <ul style="margin: 8px 0 0 20px; color: #856404;">
+                <li>检查患者诊断 G20 与药品 利培酮 的合理性</li><li>如确需使用，请联系临床药师评估替代方案</li>
+            </ul>
+        </div><div class="remediation-box">
+            <strong>[ORD20240113] 患者014 - 高危 - 药品-检验互斥</strong>
+            <ul style="margin: 8px 0 0 20px; color: #856404;">
+                <li>确认检验结果：R50.8</li><li>必要时复查检验后再开医嘱</li>
+            </ul>
+        </div><div class="remediation-box">
+            <strong>[ORD20240115] 患者016 - 高危 - 药品-诊断互斥</strong>
+            <ul style="margin: 8px 0 0 20px; color: #856404;">
+                <li>检查患者诊断 G20 与药品 利培酮 的合理性</li><li>如确需使用，请联系临床药师评估替代方案</li>
+            </ul>
+        </div><div class="remediation-box">
+            <strong>[ORD20240116] 患者017 - 高危 - 药品-诊断互斥</strong>
+            <ul style="margin: 8px 0 0 20px; color: #856404;">
+                <li>检查患者诊断 E11 与药品 地塞米松 的合理性</li><li>如确需使用，请联系临床药师评估替代方案</li>
+            </ul>
+        </div><div class="remediation-box">
+            <strong>[ORD20240117] 患者018 - 高危 - 药品-检验互斥</strong>
+            <ul style="margin: 8px 0 0 20px; color: #856404;">
+                <li>确认检验结果：R50.8</li><li>必要时复查检验后再开医嘱</li>
+            </ul>
+        </div><div class="remediation-box">
+            <strong>[ORD20240150] 患者051 - 中危 - 药品-诊断互斥</strong>
+            <ul style="margin: 8px 0 0 20px; color: #856404;">
+                <li>检查患者诊断 E11.2 与药品 二甲双胍 的合理性</li><li>如确需使用，请联系临床药师评估替代方案</li>
+            </ul>
+        </div><div class="remediation-box">
+            <strong>[ORD20240152] 患者053 - 中危 - 药品-诊断互斥</strong>
+            <ul style="margin: 8px 0 0 20px; color: #856404;">
+                <li>检查患者诊断 K76.6 与药品 卡托普利 的合理性</li><li>如确需使用，请联系临床药师评估替代方案</li>
+            </ul>
+        </div><div class="remediation-box">
+            <strong>[ORD20240153] 患者054 - 中危 - 药品-检验互斥</strong>
+            <ul style="margin: 8px 0 0 20px; color: #856404;">
+                <li>确认检验结果：K70.4</li><li>必要时复查检验后再开医嘱</li>
+            </ul>
+        </div><div class="remediation-box">
+            <strong>[ORD20240154] 患者055 - 高危 - 药品-药品互斥</strong>
+            <ul style="margin: 8px 0 0 20px; color: #856404;">
+                <li>核对药品联用方案：地高辛 与 C03DA</li><li>检查给药时间间隔，或申请药师会诊</li>
+            </ul>
+        </div><div class="remediation-box">
+            <strong>[ORD20240155] 患者056 - 高危 - 药品-诊断互斥</strong>
+            <ul style="margin: 8px 0 0 20px; color: #856404;">
+                <li>检查患者诊断 I50 与药品 美托洛尔 的合理性</li><li>如确需使用，请联系临床药师评估替代方案</li>
+            </ul>
+        </div><div class="remediation-box">
+            <strong>[ORD20240157] 患者058 - 中危 - 药品-检验互斥</strong>
+            <ul style="margin: 8px 0 0 20px; color: #856404;">
+                <li>确认检验结果：E11.9</li><li>必要时复查检验后再开医嘱</li>
+            </ul>
+        </div><div class="remediation-box">
+            <strong>[ORD20240159] 患者060 - 中危 - 药品-诊断互斥</strong>
+            <ul style="margin: 8px 0 0 20px; color: #856404;">
+                <li>检查患者诊断 E11.9 与药品 喹硫平 的合理性</li><li>如确需使用，请联系临床药师评估替代方案</li>
+            </ul>
+        </div><div class="remediation-box">
+            <strong>[ORD20240162] 患者063 - 中危 - 药品-诊断互斥</strong>
+            <ul style="margin: 8px 0 0 20px; color: #856404;">
+                <li>检查患者诊断 E11.2 与药品 氯沙坦 的合理性</li><li>如确需使用，请联系临床药师评估替代方案</li>
+            </ul>
+        </div><div class="remediation-box">
+            <strong>[ORD20240163] 患者064 - 严重 - 药品-诊断互斥</strong>
+            <ul style="margin: 8px 0 0 20px; color: #856404;">
+                <li>检查患者诊断 E87.6 与药品 二甲双胍 的合理性</li><li>如确需使用，请联系临床药师评估替代方案</li>
+            </ul>
+        </div><div class="remediation-box">
+            <strong>[ORD20240164] 患者065 - 高危 - 药品-诊断互斥</strong>
+            <ul style="margin: 8px 0 0 20px; color: #856404;">
+                <li>检查患者诊断 I80 与药品 华法林 的合理性</li><li>如确需使用，请联系临床药师评估替代方案</li>
+            </ul>
+        </div><div class="remediation-box">
+            <strong>[ORD20240165] 患者066 - 高危 - 药品-诊断互斥</strong>
+            <ul style="margin: 8px 0 0 20px; color: #856404;">
+                <li>检查患者诊断 K25 与药品 羟考酮 的合理性</li><li>如确需使用，请联系临床药师评估替代方案</li>
+            </ul>
+        </div><div class="remediation-box">
+            <strong>[ORD20240166] 患者067 - 中危 - 药品-诊断互斥</strong>
+            <ul style="margin: 8px 0 0 20px; color: #856404;">
+                <li>检查患者诊断 I50 与药品 地高辛 的合理性</li><li>如确需使用，请联系临床药师评估替代方案</li>
+            </ul>
+        </div><div class="remediation-box">
+            <strong>[ORD20240168] 患者069 - 中危 - 药品-诊断互斥</strong>
+            <ul style="margin: 8px 0 0 20px; color: #856404;">
+                <li>检查患者诊断 K76.6 与药品 阿莫西林克拉维酸 的合理性</li><li>如确需使用，请联系临床药师评估替代方案</li>
+            </ul>
+        </div><div class="remediation-box">
+            <strong>[ORD20240170] 患者071 - 中危 - 药品-药品互斥</strong>
+            <ul style="margin: 8px 0 0 20px; color: #856404;">
+                <li>核对药品联用方案：西格列汀 与 J01EH</li><li>检查给药时间间隔，或申请药师会诊</li>
+            </ul>
+        </div><div class="remediation-box">
+            <strong>[ORD20240172] 患者073 - 高危 - 药品-检验互斥</strong>
+            <ul style="margin: 8px 0 0 20px; color: #856404;">
+                <li>确认检验结果：R00.1</li><li>必要时复查检验后再开医嘱</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <p>报告生成时间: 2026-05-18 03:05:49</p>
+            <p>药房互斥知识图谱检测引擎 - 事前拦截而非事后拦截</p>
+        </div>
+    </div>
+</body>
+</html>

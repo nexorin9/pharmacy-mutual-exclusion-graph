@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  pharmacy-graph:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pharmacy-mutual-exclusion-graph
+    volumes:
+      # Mount data directory for persistent sample data
+      - ./data:/app/data:ro
+      # Mount output directory for generated reports
+      - ./output:/app/output
+      # Mount config directory
+      - ./config:/app/config:ro
+    environment:
+      - PYTHONPATH=/app/src
+    command: python -m src --input /app/data/sample_orders.json --rules /app/data/drug_contraindication_rules.json --output-format html --output /app/output/conflict_report.html
+    restart: on-failure
+
+  # API service (optional)
+  pharmacy-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pharmacy-graph-api
+    volumes:
+      - ./data:/app/data:ro
+      - ./output:/app/output
+      - ./config:/app/config:ro
+    environment:
+      - PYTHONPATH=/app/src
+    ports:
+      - "8000:8000"
+    command: python -m src.api --port 8000
+    profiles:
+      - api

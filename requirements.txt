@@ -1,0 +1,4 @@
+networkx
+rich
+pytest
+pytest-cov

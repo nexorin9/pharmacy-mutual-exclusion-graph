@@ -1,0 +1,58 @@
+# Docker ignore file
+# Git
+.git
+.gitignore
+
+# Python cache and bytecode
+__pycache__
+*.py[cod]
+*.pyc
+*.pyo
+
+# Virtual environments
+venv
+.venv
+env
+.env
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# Testing
+.pytest_cache
+.coverage
+htmlcov
+.tox
+
+# Logs
+logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*~
+
+# Build artifacts
+dist
+build
+*.egg-info
+
+# Database files (runtime)
+*.db
+*.sqlite
+*.sqlite3
+
+# Local output (should be mounted as volume)
+output
+
+# CI/CD
+.github/workflows/ci.yml
+
+# Documentation source
+*.md
+!README.md

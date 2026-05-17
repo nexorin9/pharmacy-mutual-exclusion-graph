@@ -1,0 +1,36 @@
+{
+  "detection": {
+    "severity_threshold": "medium",
+    "enable_drug_diagnosis": true,
+    "enable_drug_drug": true,
+    "enable_drug_test": true,
+    "allow_whitelist_bypass": false
+  },
+  "output": {
+    "default_format": "table",
+    "include_remediation": true,
+    "max_conflicts_per_order": 10,
+    "sort_by": "severity"
+  },
+  "exclusion_rules": {
+    "exclude_departments": [],
+    "exclude_drugs": [],
+    "exclude_doctors": []
+  },
+  "thresholds": {
+    "high_conflict_min": 1,
+    "critical_conflict_min": 1,
+    "max_conflicts_per_run": 10000
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "logs/detection.log",
+    "max_bytes": 10485760,
+    "backup_count": 5
+  },
+  "cache": {
+    "enable_cache": true,
+    "max_size": 1000,
+    "ttl_seconds": 3600
+  }
+}

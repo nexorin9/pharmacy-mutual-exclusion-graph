@@ -1,0 +1,1684 @@
+{
+  "orders": [
+    {
+      "order_id": "ORD20240100",
+      "patient_id": "P10000",
+      "patient_name": "患者001",
+      "department": "心内科",
+      "doctor": "陈医生",
+      "drug_code": "H02AB",
+      "drug_name": "地塞米松",
+      "diagnosis_codes": [
+        "E11"
+      ],
+      "diagnosis_names": [
+        "糖尿病"
+      ],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-11 01:16:57"
+    },
+    {
+      "order_id": "ORD20240101",
+      "patient_id": "P10001",
+      "patient_name": "患者002",
+      "department": "呼吸科",
+      "doctor": "王医生",
+      "drug_code": "C01AA",
+      "drug_name": "地高辛",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [
+        "C03DA:螺内酯"
+      ],
+      "order_time": "2026-05-11 02:16:57"
+    },
+    {
+      "order_id": "ORD20240102",
+      "patient_id": "P10002",
+      "patient_name": "患者003",
+      "department": "内分泌科",
+      "doctor": "周医生",
+      "drug_code": "H02AB",
+      "drug_name": "地塞米松",
+      "diagnosis_codes": [
+        "E11"
+      ],
+      "diagnosis_names": [
+        "糖尿病"
+      ],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-11 03:16:57"
+    },
+    {
+      "order_id": "ORD20240103",
+      "patient_id": "P10003",
+      "patient_name": "患者004",
+      "department": "心内科",
+      "doctor": "李医生",
+      "drug_code": "N05AH",
+      "drug_name": "利培酮",
+      "diagnosis_codes": [
+        "G20"
+      ],
+      "diagnosis_names": [
+        "帕金森病"
+      ],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-11 04:16:57"
+    },
+    {
+      "order_id": "ORD20240104",
+      "patient_id": "P10004",
+      "patient_name": "患者005",
+      "department": "呼吸科",
+      "doctor": "张医生",
+      "drug_code": "C01AA",
+      "drug_name": "地高辛",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [
+        "C03DA:螺内酯"
+      ],
+      "order_time": "2026-05-11 05:16:57"
+    },
+    {
+      "order_id": "ORD20240105",
+      "patient_id": "P10005",
+      "patient_name": "患者006",
+      "department": "呼吸科",
+      "doctor": "周医生",
+      "drug_code": "N02AA",
+      "drug_name": "吗啡",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [
+        "J96.9"
+      ],
+      "test_names": [
+        "呼吸功能异常"
+      ],
+      "other_drugs": [],
+      "order_time": "2026-05-11 06:16:57"
+    },
+    {
+      "order_id": "ORD20240106",
+      "patient_id": "P10006",
+      "patient_name": "患者007",
+      "department": "ICU",
+      "doctor": "陈医生",
+      "drug_code": "C01AA",
+      "drug_name": "地高辛",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [
+        "C03DA:螺内酯"
+      ],
+      "order_time": "2026-05-11 07:16:57"
+    },
+    {
+      "order_id": "ORD20240107",
+      "patient_id": "P10007",
+      "patient_name": "患者008",
+      "department": "神经内科",
+      "doctor": "周医生",
+      "drug_code": "N05AH",
+      "drug_name": "利培酮",
+      "diagnosis_codes": [
+        "G20"
+      ],
+      "diagnosis_names": [
+        "帕金森病"
+      ],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-11 08:16:57"
+    },
+    {
+      "order_id": "ORD20240108",
+      "patient_id": "P10008",
+      "patient_name": "患者009",
+      "department": "肾内科",
+      "doctor": "王医生",
+      "drug_code": "C07AB",
+      "drug_name": "美托洛尔",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [
+        "C01BC:胺碘酮"
+      ],
+      "order_time": "2026-05-11 09:16:57"
+    },
+    {
+      "order_id": "ORD20240109",
+      "patient_id": "P10009",
+      "patient_name": "患者010",
+      "department": "消化内科",
+      "doctor": "李医生",
+      "drug_code": "C01AA",
+      "drug_name": "地高辛",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [
+        "C03DA:螺内酯"
+      ],
+      "order_time": "2026-05-11 10:16:57"
+    },
+    {
+      "order_id": "ORD20240110",
+      "patient_id": "P10010",
+      "patient_name": "患者011",
+      "department": "老年科",
+      "doctor": "李医生",
+      "drug_code": "H02AB",
+      "drug_name": "地塞米松",
+      "diagnosis_codes": [
+        "E11"
+      ],
+      "diagnosis_names": [
+        "糖尿病"
+      ],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-11 11:16:57"
+    },
+    {
+      "order_id": "ORD20240111",
+      "patient_id": "P10011",
+      "patient_name": "患者012",
+      "department": "消化内科",
+      "doctor": "陈医生",
+      "drug_code": "C07AB",
+      "drug_name": "美托洛尔",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [
+        "C01BC:胺碘酮"
+      ],
+      "order_time": "2026-05-11 12:16:57"
+    },
+    {
+      "order_id": "ORD20240112",
+      "patient_id": "P10012",
+      "patient_name": "患者013",
+      "department": "ICU",
+      "doctor": "李医生",
+      "drug_code": "N05AH",
+      "drug_name": "利培酮",
+      "diagnosis_codes": [
+        "G20"
+      ],
+      "diagnosis_names": [
+        "帕金森病"
+      ],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-11 13:16:57"
+    },
+    {
+      "order_id": "ORD20240113",
+      "patient_id": "P10013",
+      "patient_name": "患者014",
+      "department": "内分泌科",
+      "doctor": "陈医生",
+      "drug_code": "C01AA",
+      "drug_name": "地高辛",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [
+        "R50.8"
+      ],
+      "test_names": [
+        "血钾异常"
+      ],
+      "other_drugs": [],
+      "order_time": "2026-05-11 14:16:57"
+    },
+    {
+      "order_id": "ORD20240114",
+      "patient_id": "P10014",
+      "patient_name": "患者015",
+      "department": "呼吸科",
+      "doctor": "李医生",
+      "drug_code": "C07AB",
+      "drug_name": "美托洛尔",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [
+        "C01BC:胺碘酮"
+      ],
+      "order_time": "2026-05-11 15:16:57"
+    },
+    {
+      "order_id": "ORD20240115",
+      "patient_id": "P10015",
+      "patient_name": "患者016",
+      "department": "呼吸科",
+      "doctor": "陈医生",
+      "drug_code": "N05AH",
+      "drug_name": "利培酮",
+      "diagnosis_codes": [
+        "G20"
+      ],
+      "diagnosis_names": [
+        "帕金森病"
+      ],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-11 16:16:57"
+    },
+    {
+      "order_id": "ORD20240116",
+      "patient_id": "P10016",
+      "patient_name": "患者017",
+      "department": "呼吸科",
+      "doctor": "李医生",
+      "drug_code": "H02AB",
+      "drug_name": "地塞米松",
+      "diagnosis_codes": [
+        "E11"
+      ],
+      "diagnosis_names": [
+        "糖尿病"
+      ],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-11 17:16:57"
+    },
+    {
+      "order_id": "ORD20240117",
+      "patient_id": "P10017",
+      "patient_name": "患者018",
+      "department": "肾内科",
+      "doctor": "吴医生",
+      "drug_code": "C01AA",
+      "drug_name": "地高辛",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [
+        "R50.8"
+      ],
+      "test_names": [
+        "血钾异常"
+      ],
+      "other_drugs": [],
+      "order_time": "2026-05-11 18:16:57"
+    },
+    {
+      "order_id": "ORD20240118",
+      "patient_id": "P10018",
+      "patient_name": "患者019",
+      "department": "神经内科",
+      "doctor": "赵医生",
+      "drug_code": "C07AB",
+      "drug_name": "美托洛尔",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [
+        "C01BC:胺碘酮"
+      ],
+      "order_time": "2026-05-11 19:16:57"
+    },
+    {
+      "order_id": "ORD20240119",
+      "patient_id": "P10019",
+      "patient_name": "患者020",
+      "department": "呼吸科",
+      "doctor": "陈医生",
+      "drug_code": "C07AB",
+      "drug_name": "美托洛尔",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [
+        "C01BC:胺碘酮"
+      ],
+      "order_time": "2026-05-11 20:16:57"
+    },
+    {
+      "order_id": "ORD20240120",
+      "patient_id": "P10020",
+      "patient_name": "患者021",
+      "department": "内分泌科",
+      "doctor": "王医生",
+      "drug_code": "A10BH",
+      "drug_name": "西格列汀",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-11 21:16:57"
+    },
+    {
+      "order_id": "ORD20240121",
+      "patient_id": "P10021",
+      "patient_name": "患者022",
+      "department": "老年科",
+      "doctor": "陈医生",
+      "drug_code": "J01CF",
+      "drug_name": "万古霉素",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-11 22:16:57"
+    },
+    {
+      "order_id": "ORD20240122",
+      "patient_id": "P10022",
+      "patient_name": "患者023",
+      "department": "呼吸科",
+      "doctor": "赵医生",
+      "drug_code": "C03DA",
+      "drug_name": "螺内酯",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-11 23:16:57"
+    },
+    {
+      "order_id": "ORD20240123",
+      "patient_id": "P10023",
+      "patient_name": "患者024",
+      "department": "心内科",
+      "doctor": "赵医生",
+      "drug_code": "N02AA",
+      "drug_name": "吗啡",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [
+        "I80"
+      ],
+      "test_names": [
+        "消化道出血风险"
+      ],
+      "other_drugs": [],
+      "order_time": "2026-05-12 00:16:57"
+    },
+    {
+      "order_id": "ORD20240124",
+      "patient_id": "P10024",
+      "patient_name": "患者025",
+      "department": "ICU",
+      "doctor": "周医生",
+      "drug_code": "N02AA",
+      "drug_name": "吗啡",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-12 01:16:57"
+    },
+    {
+      "order_id": "ORD20240125",
+      "patient_id": "P10025",
+      "patient_name": "患者026",
+      "department": "肾内科",
+      "doctor": "王医生",
+      "drug_code": "C01AA",
+      "drug_name": "地高辛",
+      "diagnosis_codes": [
+        "K76.6"
+      ],
+      "diagnosis_names": [
+        "肝硬化腹水"
+      ],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-12 02:16:57"
+    },
+    {
+      "order_id": "ORD20240126",
+      "patient_id": "P10026",
+      "patient_name": "患者027",
+      "department": "老年科",
+      "doctor": "周医生",
+      "drug_code": "A10BH",
+      "drug_name": "西格列汀",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-12 03:16:57"
+    },
+    {
+      "order_id": "ORD20240127",
+      "patient_id": "P10027",
+      "patient_name": "患者028",
+      "department": "ICU",
+      "doctor": "李医生",
+      "drug_code": "C01AA",
+      "drug_name": "地高辛",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-12 04:16:57"
+    },
+    {
+      "order_id": "ORD20240128",
+      "patient_id": "P10028",
+      "patient_name": "患者029",
+      "department": "神经内科",
+      "doctor": "周医生",
+      "drug_code": "C01AA",
+      "drug_name": "地高辛",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-12 05:16:57"
+    },
+    {
+      "order_id": "ORD20240129",
+      "patient_id": "P10029",
+      "patient_name": "患者030",
+      "department": "ICU",
+      "doctor": "陈医生",
+      "drug_code": "N05AX",
+      "drug_name": "奥氮平",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-12 06:16:57"
+    },
+    {
+      "order_id": "ORD20240130",
+      "patient_id": "P10030",
+      "patient_name": "患者031",
+      "department": "内分泌科",
+      "doctor": "陈医生",
+      "drug_code": "N05AH",
+      "drug_name": "利培酮",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-12 07:16:57"
+    },
+    {
+      "order_id": "ORD20240131",
+      "patient_id": "P10031",
+      "patient_name": "患者032",
+      "department": "老年科",
+      "doctor": "王医生",
+      "drug_code": "M01AE",
+      "drug_name": "布洛芬",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-12 08:16:57"
+    },
+    {
+      "order_id": "ORD20240132",
+      "patient_id": "P10032",
+      "patient_name": "患者033",
+      "department": "肾内科",
+      "doctor": "王医生",
+      "drug_code": "C01BC",
+      "drug_name": "胺碘酮",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [
+        "I80"
+      ],
+      "test_names": [
+        "消化道出血风险"
+      ],
+      "other_drugs": [],
+      "order_time": "2026-05-12 09:16:57"
+    },
+    {
+      "order_id": "ORD20240133",
+      "patient_id": "P10033",
+      "patient_name": "患者034",
+      "department": "呼吸科",
+      "doctor": "王医生",
+      "drug_code": "C07AB",
+      "drug_name": "美托洛尔",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [
+        "K70.4"
+      ],
+      "test_names": [
+        "肝功能异常(ALT/AST)"
+      ],
+      "other_drugs": [],
+      "order_time": "2026-05-12 10:16:57"
+    },
+    {
+      "order_id": "ORD20240134",
+      "patient_id": "P10034",
+      "patient_name": "患者035",
+      "department": "消化内科",
+      "doctor": "吴医生",
+      "drug_code": "N05AX",
+      "drug_name": "奥氮平",
+      "diagnosis_codes": [
+        "J44"
+      ],
+      "diagnosis_names": [
+        "慢性阻塞性肺疾病"
+      ],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-12 11:16:57"
+    },
+    {
+      "order_id": "ORD20240135",
+      "patient_id": "P10035",
+      "patient_name": "患者036",
+      "department": "肾内科",
+      "doctor": "刘医生",
+      "drug_code": "C07AB",
+      "drug_name": "美托洛尔",
+      "diagnosis_codes": [
+        "K76.6"
+      ],
+      "diagnosis_names": [
+        "肝硬化腹水"
+      ],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-12 12:16:57"
+    },
+    {
+      "order_id": "ORD20240136",
+      "patient_id": "P10036",
+      "patient_name": "患者037",
+      "department": "ICU",
+      "doctor": "李医生",
+      "drug_code": "A10BD",
+      "drug_name": "二甲双胍",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-12 13:16:57"
+    },
+    {
+      "order_id": "ORD20240137",
+      "patient_id": "P10037",
+      "patient_name": "患者038",
+      "department": "神经内科",
+      "doctor": "吴医生",
+      "drug_code": "C01AA",
+      "drug_name": "地高辛",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [
+        "R00.1"
+      ],
+      "test_names": [
+        "心动过缓"
+      ],
+      "other_drugs": [],
+      "order_time": "2026-05-12 14:16:57"
+    },
+    {
+      "order_id": "ORD20240138",
+      "patient_id": "P10038",
+      "patient_name": "患者039",
+      "department": "呼吸科",
+      "doctor": "陈医生",
+      "drug_code": "N02AA",
+      "drug_name": "吗啡",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-12 15:16:57"
+    },
+    {
+      "order_id": "ORD20240139",
+      "patient_id": "P10039",
+      "patient_name": "患者040",
+      "department": "ICU",
+      "doctor": "吴医生",
+      "drug_code": "C09AA",
+      "drug_name": "卡托普利",
+      "diagnosis_codes": [
+        "I48"
+      ],
+      "diagnosis_names": [
+        "心房颤动"
+      ],
+      "test_codes": [
+        "K70.4"
+      ],
+      "test_names": [
+        "肝功能异常(ALT/AST)"
+      ],
+      "other_drugs": [],
+      "order_time": "2026-05-12 16:16:57"
+    },
+    {
+      "order_id": "ORD20240140",
+      "patient_id": "P10040",
+      "patient_name": "患者041",
+      "department": "呼吸科",
+      "doctor": "刘医生",
+      "drug_code": "N05AX",
+      "drug_name": "奥氮平",
+      "diagnosis_codes": [
+        "E11.2"
+      ],
+      "diagnosis_names": [
+        "糖尿病肾病"
+      ],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-12 17:16:57"
+    },
+    {
+      "order_id": "ORD20240141",
+      "patient_id": "P10041",
+      "patient_name": "患者042",
+      "department": "心内科",
+      "doctor": "赵医生",
+      "drug_code": "C01BC",
+      "drug_name": "胺碘酮",
+      "diagnosis_codes": [
+        "I48"
+      ],
+      "diagnosis_names": [
+        "心房颤动"
+      ],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-12 18:16:57"
+    },
+    {
+      "order_id": "ORD20240142",
+      "patient_id": "P10042",
+      "patient_name": "患者043",
+      "department": "呼吸科",
+      "doctor": "王医生",
+      "drug_code": "J01CF",
+      "drug_name": "万古霉素",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-12 19:16:57"
+    },
+    {
+      "order_id": "ORD20240143",
+      "patient_id": "P10043",
+      "patient_name": "患者044",
+      "department": "ICU",
+      "doctor": "刘医生",
+      "drug_code": "N05AX",
+      "drug_name": "奥氮平",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-12 20:16:57"
+    },
+    {
+      "order_id": "ORD20240144",
+      "patient_id": "P10044",
+      "patient_name": "患者045",
+      "department": "内分泌科",
+      "doctor": "李医生",
+      "drug_code": "N02AA",
+      "drug_name": "吗啡",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-12 21:16:57"
+    },
+    {
+      "order_id": "ORD20240145",
+      "patient_id": "P10045",
+      "patient_name": "患者046",
+      "department": "ICU",
+      "doctor": "张医生",
+      "drug_code": "H02AB",
+      "drug_name": "地塞米松",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-12 22:16:57"
+    },
+    {
+      "order_id": "ORD20240146",
+      "patient_id": "P10046",
+      "patient_name": "患者047",
+      "department": "心内科",
+      "doctor": "周医生",
+      "drug_code": "A10BD",
+      "drug_name": "二甲双胍",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-12 23:16:57"
+    },
+    {
+      "order_id": "ORD20240147",
+      "patient_id": "P10047",
+      "patient_name": "患者048",
+      "department": "呼吸科",
+      "doctor": "刘医生",
+      "drug_code": "A10BD",
+      "drug_name": "二甲双胍",
+      "diagnosis_codes": [
+        "I25"
+      ],
+      "diagnosis_names": [
+        "冠心病"
+      ],
+      "test_codes": [
+        "E11.9"
+      ],
+      "test_names": [
+        "血糖升高"
+      ],
+      "other_drugs": [],
+      "order_time": "2026-05-13 00:16:57"
+    },
+    {
+      "order_id": "ORD20240148",
+      "patient_id": "P10048",
+      "patient_name": "患者049",
+      "department": "ICU",
+      "doctor": "刘医生",
+      "drug_code": "M01AE",
+      "drug_name": "布洛芬",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [
+        "K70.4"
+      ],
+      "test_names": [
+        "肝功能异常(ALT/AST)"
+      ],
+      "other_drugs": [],
+      "order_time": "2026-05-13 01:16:57"
+    },
+    {
+      "order_id": "ORD20240149",
+      "patient_id": "P10049",
+      "patient_name": "患者050",
+      "department": "心内科",
+      "doctor": "李医生",
+      "drug_code": "N05AH",
+      "drug_name": "利培酮",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-13 02:16:57"
+    },
+    {
+      "order_id": "ORD20240150",
+      "patient_id": "P10050",
+      "patient_name": "患者051",
+      "department": "内分泌科",
+      "doctor": "王医生",
+      "drug_code": "A10BD",
+      "drug_name": "二甲双胍",
+      "diagnosis_codes": [
+        "E11.2"
+      ],
+      "diagnosis_names": [
+        "糖尿病肾病"
+      ],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-13 03:16:57"
+    },
+    {
+      "order_id": "ORD20240151",
+      "patient_id": "P10051",
+      "patient_name": "患者052",
+      "department": "心内科",
+      "doctor": "陈医生",
+      "drug_code": "M01AE",
+      "drug_name": "布洛芬",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [
+        "B01AC:华法林"
+      ],
+      "order_time": "2026-05-13 04:16:57"
+    },
+    {
+      "order_id": "ORD20240152",
+      "patient_id": "P10052",
+      "patient_name": "患者053",
+      "department": "神经内科",
+      "doctor": "赵医生",
+      "drug_code": "C09AA",
+      "drug_name": "卡托普利",
+      "diagnosis_codes": [
+        "K76.6"
+      ],
+      "diagnosis_names": [
+        "肝硬化腹水"
+      ],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-13 05:16:57"
+    },
+    {
+      "order_id": "ORD20240153",
+      "patient_id": "P10053",
+      "patient_name": "患者054",
+      "department": "老年科",
+      "doctor": "吴医生",
+      "drug_code": "A10BH",
+      "drug_name": "西格列汀",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [
+        "K70.4"
+      ],
+      "test_names": [
+        "肝功能异常(ALT/AST)"
+      ],
+      "other_drugs": [],
+      "order_time": "2026-05-13 06:16:57"
+    },
+    {
+      "order_id": "ORD20240154",
+      "patient_id": "P10054",
+      "patient_name": "患者055",
+      "department": "肾内科",
+      "doctor": "刘医生",
+      "drug_code": "C01AA",
+      "drug_name": "地高辛",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [
+        "C03DA:螺内酯"
+      ],
+      "order_time": "2026-05-13 07:16:57"
+    },
+    {
+      "order_id": "ORD20240155",
+      "patient_id": "P10055",
+      "patient_name": "患者056",
+      "department": "消化内科",
+      "doctor": "李医生",
+      "drug_code": "C07AB",
+      "drug_name": "美托洛尔",
+      "diagnosis_codes": [
+        "I50"
+      ],
+      "diagnosis_names": [
+        "心力衰竭"
+      ],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-13 08:16:57"
+    },
+    {
+      "order_id": "ORD20240156",
+      "patient_id": "P10056",
+      "patient_name": "患者057",
+      "department": "呼吸科",
+      "doctor": "张医生",
+      "drug_code": "N02AA",
+      "drug_name": "吗啡",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-13 09:16:57"
+    },
+    {
+      "order_id": "ORD20240157",
+      "patient_id": "P10057",
+      "patient_name": "患者058",
+      "department": "ICU",
+      "doctor": "周医生",
+      "drug_code": "H02AB",
+      "drug_name": "地塞米松",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [
+        "E11.9"
+      ],
+      "test_names": [
+        "血糖升高"
+      ],
+      "other_drugs": [],
+      "order_time": "2026-05-13 10:16:57"
+    },
+    {
+      "order_id": "ORD20240158",
+      "patient_id": "P10058",
+      "patient_name": "患者059",
+      "department": "心内科",
+      "doctor": "王医生",
+      "drug_code": "C01BC",
+      "drug_name": "胺碘酮",
+      "diagnosis_codes": [
+        "I48"
+      ],
+      "diagnosis_names": [
+        "心房颤动"
+      ],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-13 11:16:57"
+    },
+    {
+      "order_id": "ORD20240159",
+      "patient_id": "P10059",
+      "patient_name": "患者060",
+      "department": "内分泌科",
+      "doctor": "陈医生",
+      "drug_code": "N05AX",
+      "drug_name": "喹硫平",
+      "diagnosis_codes": [
+        "E11.9"
+      ],
+      "diagnosis_names": [
+        "糖尿病不伴并发症"
+      ],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-13 12:16:57"
+    },
+    {
+      "order_id": "ORD20240160",
+      "patient_id": "P10060",
+      "patient_name": "患者061",
+      "department": "神经内科",
+      "doctor": "李医生",
+      "drug_code": "J01CF",
+      "drug_name": "万古霉素",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-13 13:16:57"
+    },
+    {
+      "order_id": "ORD20240161",
+      "patient_id": "P10061",
+      "patient_name": "患者062",
+      "department": "呼吸科",
+      "doctor": "赵医生",
+      "drug_code": "N05AH",
+      "drug_name": "利培酮",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-13 14:16:57"
+    },
+    {
+      "order_id": "ORD20240162",
+      "patient_id": "P10062",
+      "patient_name": "患者063",
+      "department": "肾内科",
+      "doctor": "刘医生",
+      "drug_code": "C09CA",
+      "drug_name": "氯沙坦",
+      "diagnosis_codes": [
+        "E11.2"
+      ],
+      "diagnosis_names": [
+        "糖尿病肾病"
+      ],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-13 15:16:57"
+    },
+    {
+      "order_id": "ORD20240163",
+      "patient_id": "P10063",
+      "patient_name": "患者064",
+      "department": "消化内科",
+      "doctor": "吴医生",
+      "drug_code": "A10BA",
+      "drug_name": "二甲双胍",
+      "diagnosis_codes": [
+        "E87.6"
+      ],
+      "diagnosis_names": [
+        "乳酸酸中毒"
+      ],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-13 16:16:57"
+    },
+    {
+      "order_id": "ORD20240164",
+      "patient_id": "P10064",
+      "patient_name": "患者065",
+      "department": "老年科",
+      "doctor": "张医生",
+      "drug_code": "B01AC",
+      "drug_name": "华法林",
+      "diagnosis_codes": [
+        "I80"
+      ],
+      "diagnosis_names": [
+        "下肢深静脉血栓"
+      ],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-13 17:16:57"
+    },
+    {
+      "order_id": "ORD20240165",
+      "patient_id": "P10065",
+      "patient_name": "患者066",
+      "department": "心内科",
+      "doctor": "周医生",
+      "drug_code": "N02AX",
+      "drug_name": "羟考酮",
+      "diagnosis_codes": [
+        "K25"
+      ],
+      "diagnosis_names": [
+        "胃溃疡"
+      ],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-13 18:16:57"
+    },
+    {
+      "order_id": "ORD20240166",
+      "patient_id": "P10066",
+      "patient_name": "患者067",
+      "department": "ICU",
+      "doctor": "陈医生",
+      "drug_code": "C01AA",
+      "drug_name": "地高辛",
+      "diagnosis_codes": [
+        "I50"
+      ],
+      "diagnosis_names": [
+        "心力衰竭"
+      ],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-13 19:16:57"
+    },
+    {
+      "order_id": "ORD20240167",
+      "patient_id": "P10067",
+      "patient_name": "患者068",
+      "department": "呼吸科",
+      "doctor": "王医生",
+      "drug_code": "M01AE",
+      "drug_name": "布洛芬",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-13 20:16:57"
+    },
+    {
+      "order_id": "ORD20240168",
+      "patient_id": "P10068",
+      "patient_name": "患者069",
+      "department": "神经内科",
+      "doctor": "李医生",
+      "drug_code": "J01CR",
+      "drug_name": "阿莫西林克拉维酸",
+      "diagnosis_codes": [
+        "K76.6"
+      ],
+      "diagnosis_names": [
+        "肝硬化腹水"
+      ],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-13 21:16:57"
+    },
+    {
+      "order_id": "ORD20240169",
+      "patient_id": "P10069",
+      "patient_name": "患者070",
+      "department": "肾内科",
+      "doctor": "赵医生",
+      "drug_code": "C03DA",
+      "drug_name": "螺内酯",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-13 22:16:57"
+    },
+    {
+      "order_id": "ORD20240170",
+      "patient_id": "P10070",
+      "patient_name": "患者071",
+      "department": "消化内科",
+      "doctor": "刘医生",
+      "drug_code": "A10BH",
+      "drug_name": "西格列汀",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [
+        "J01EH:磺胺甲噁唑"
+      ],
+      "order_time": "2026-05-13 23:16:57"
+    },
+    {
+      "order_id": "ORD20240171",
+      "patient_id": "P10071",
+      "patient_name": "患者072",
+      "department": "老年科",
+      "doctor": "吴医生",
+      "drug_code": "N05AX",
+      "drug_name": "奥氮平",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-14 00:16:57"
+    },
+    {
+      "order_id": "ORD20240172",
+      "patient_id": "P10072",
+      "patient_name": "患者073",
+      "department": "心内科",
+      "doctor": "陈医生",
+      "drug_code": "C07AB",
+      "drug_name": "美托洛尔",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [
+        "R00.1"
+      ],
+      "test_names": [
+        "心动过缓"
+      ],
+      "other_drugs": [],
+      "order_time": "2026-05-14 01:16:57"
+    },
+    {
+      "order_id": "ORD20240173",
+      "patient_id": "P10073",
+      "patient_name": "患者074",
+      "department": "内分泌科",
+      "doctor": "周医生",
+      "drug_code": "H02AB",
+      "drug_name": "地塞米松",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-14 02:16:57"
+    },
+    {
+      "order_id": "ORD20240174",
+      "patient_id": "P10074",
+      "patient_name": "患者075",
+      "department": "ICU",
+      "doctor": "王医生",
+      "drug_code": "N02AA",
+      "drug_name": "吗啡",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-14 03:16:57"
+    },
+    {
+      "order_id": "ORD20240175",
+      "patient_id": "P10075",
+      "patient_name": "患者076",
+      "department": "呼吸科",
+      "doctor": "李医生",
+      "drug_code": "C01AA",
+      "drug_name": "地高辛",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-14 04:16:57"
+    },
+    {
+      "order_id": "ORD20240176",
+      "patient_id": "P10076",
+      "patient_name": "患者077",
+      "department": "神经内科",
+      "doctor": "赵医生",
+      "drug_code": "N05AH",
+      "drug_name": "利培酮",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-14 05:16:57"
+    },
+    {
+      "order_id": "ORD20240177",
+      "patient_id": "P10077",
+      "patient_name": "患者078",
+      "department": "肾内科",
+      "doctor": "刘医生",
+      "drug_code": "C09AA",
+      "drug_name": "卡托普利",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-14 06:16:57"
+    },
+    {
+      "order_id": "ORD20240178",
+      "patient_id": "P10078",
+      "patient_name": "患者079",
+      "department": "消化内科",
+      "doctor": "吴医生",
+      "drug_code": "A10BD",
+      "drug_name": "二甲双胍",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-14 07:16:57"
+    },
+    {
+      "order_id": "ORD20240179",
+      "patient_id": "P10079",
+      "patient_name": "患者080",
+      "department": "老年科",
+      "doctor": "张医生",
+      "drug_code": "C01BC",
+      "drug_name": "胺碘酮",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-14 08:16:57"
+    },
+    {
+      "order_id": "ORD20240180",
+      "patient_id": "P10080",
+      "patient_name": "患者081",
+      "department": "心内科",
+      "doctor": "周医生",
+      "drug_code": "M01AE",
+      "drug_name": "布洛芬",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-14 09:16:57"
+    },
+    {
+      "order_id": "ORD20240181",
+      "patient_id": "P10081",
+      "patient_name": "患者082",
+      "department": "内分泌科",
+      "doctor": "陈医生",
+      "drug_code": "J01CF",
+      "drug_name": "万古霉素",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-14 10:16:57"
+    },
+    {
+      "order_id": "ORD20240182",
+      "patient_id": "P10082",
+      "patient_name": "患者083",
+      "department": "ICU",
+      "doctor": "王医生",
+      "drug_code": "N05AX",
+      "drug_name": "奥氮平",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-14 11:16:57"
+    },
+    {
+      "order_id": "ORD20240183",
+      "patient_id": "P10083",
+      "patient_name": "患者084",
+      "department": "呼吸科",
+      "doctor": "李医生",
+      "drug_code": "C09CA",
+      "drug_name": "氯沙坦",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-14 12:16:57"
+    },
+    {
+      "order_id": "ORD20240184",
+      "patient_id": "P10084",
+      "patient_name": "患者085",
+      "department": "神经内科",
+      "doctor": "赵医生",
+      "drug_code": "N02AX",
+      "drug_name": "羟考酮",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-14 13:16:57"
+    },
+    {
+      "order_id": "ORD20240185",
+      "patient_id": "P10085",
+      "patient_name": "患者086",
+      "department": "肾内科",
+      "doctor": "刘医生",
+      "drug_code": "B01AC",
+      "drug_name": "华法林",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-14 14:16:57"
+    },
+    {
+      "order_id": "ORD20240186",
+      "patient_id": "P10086",
+      "patient_name": "患者087",
+      "department": "消化内科",
+      "doctor": "吴医生",
+      "drug_code": "A10BA",
+      "drug_name": "二甲双胍",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-14 15:16:57"
+    },
+    {
+      "order_id": "ORD20240187",
+      "patient_id": "P10087",
+      "patient_name": "患者088",
+      "department": "老年科",
+      "doctor": "张医生",
+      "drug_code": "J01CR",
+      "drug_name": "阿莫西林克拉维酸",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-14 16:16:57"
+    },
+    {
+      "order_id": "ORD20240188",
+      "patient_id": "P10088",
+      "patient_name": "患者089",
+      "department": "心内科",
+      "doctor": "周医生",
+      "drug_code": "C03DA",
+      "drug_name": "螺内酯",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-14 17:16:57"
+    },
+    {
+      "order_id": "ORD20240189",
+      "patient_id": "P10089",
+      "patient_name": "患者090",
+      "department": "内分泌科",
+      "doctor": "陈医生",
+      "drug_code": "N05AH",
+      "drug_name": "利培酮",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-14 18:16:57"
+    },
+    {
+      "order_id": "ORD20240190",
+      "patient_id": "P10090",
+      "patient_name": "患者091",
+      "department": "ICU",
+      "doctor": "王医生",
+      "drug_code": "C01AA",
+      "drug_name": "地高辛",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-14 19:16:57"
+    },
+    {
+      "order_id": "ORD20240191",
+      "patient_id": "P10091",
+      "patient_name": "患者092",
+      "department": "呼吸科",
+      "doctor": "李医生",
+      "drug_code": "H02AB",
+      "drug_name": "地塞米松",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-14 20:16:57"
+    },
+    {
+      "order_id": "ORD20240192",
+      "patient_id": "P10092",
+      "patient_name": "患者093",
+      "department": "神经内科",
+      "doctor": "赵医生",
+      "drug_code": "C07AB",
+      "drug_name": "美托洛尔",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-14 21:16:57"
+    },
+    {
+      "order_id": "ORD20240193",
+      "patient_id": "P10093",
+      "patient_name": "患者094",
+      "department": "肾内科",
+      "doctor": "刘医生",
+      "drug_code": "M01AE",
+      "drug_name": "布洛芬",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-14 22:16:57"
+    },
+    {
+      "order_id": "ORD20240194",
+      "patient_id": "P10094",
+      "patient_name": "患者095",
+      "department": "消化内科",
+      "doctor": "吴医生",
+      "drug_code": "N02AA",
+      "drug_name": "吗啡",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-14 23:16:57"
+    },
+    {
+      "order_id": "ORD20240195",
+      "patient_id": "P10095",
+      "patient_name": "患者096",
+      "department": "老年科",
+      "doctor": "张医生",
+      "drug_code": "A10BH",
+      "drug_name": "西格列汀",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-15 00:16:57"
+    },
+    {
+      "order_id": "ORD20240196",
+      "patient_id": "P10096",
+      "patient_name": "患者097",
+      "department": "心内科",
+      "doctor": "周医生",
+      "drug_code": "C09AA",
+      "drug_name": "卡托普利",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-15 01:16:57"
+    },
+    {
+      "order_id": "ORD20240197",
+      "patient_id": "P10097",
+      "patient_name": "患者098",
+      "department": "内分泌科",
+      "doctor": "陈医生",
+      "drug_code": "J01CF",
+      "drug_name": "万古霉素",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-15 02:16:57"
+    },
+    {
+      "order_id": "ORD20240198",
+      "patient_id": "P10098",
+      "patient_name": "患者099",
+      "department": "ICU",
+      "doctor": "王医生",
+      "drug_code": "N05AX",
+      "drug_name": "奥氮平",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-15 03:16:57"
+    },
+    {
+      "order_id": "ORD20240199",
+      "patient_id": "P10099",
+      "patient_name": "患者100",
+      "department": "呼吸科",
+      "doctor": "李医生",
+      "drug_code": "C01BC",
+      "drug_name": "胺碘酮",
+      "diagnosis_codes": [],
+      "diagnosis_names": [],
+      "test_codes": [],
+      "test_names": [],
+      "other_drugs": [],
+      "order_time": "2026-05-15 04:16:57"
+    }
+  ]
+}

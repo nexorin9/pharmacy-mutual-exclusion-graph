@@ -1,0 +1,12 @@
+{
+  "detection_time": "1779043319.2910683",
+  "summary": {
+    "total_conflicts": 0,
+    "orders_with_conflicts": 0,
+    "by_type": {},
+    "by_severity": {},
+    "by_department": {},
+    "by_drug": {}
+  },
+  "conflicts": []
+}
